@@ -1,0 +1,64 @@
+/* 1. Importación de Fuente Lato*/
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+
+/* 2. Definición de Variables Dinámicas (Valores por defecto ISTEPS) */
+:root {
+  /* Estas variables serán sobrescritas por la API, pero sirven de respaldo inicial */
+  --color-primario: #407978;
+  --color-secundario: #608045;
+  --color-fondo: #F8F5E6;
+  --color-texto-titulos: #407978;
+  --color-texto-titulos2: #608045;
+  --color-texto-titulo-alt: #002B5B;
+  --color-texto: #2D3748;
+  --color-navbar: #F8F5E6;
+  --color-footer: #2D3748;
+  --color-botones: #608045;
+  --color-iconos: #3D5A32;
+}
+
+/* 3. Directivas de Tailwind (Obligatorias) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 4. Estilos Globales */
+@layer base {
+  body {
+    font-family: 'Lato', sans-serif; /* Aplica la fuente a toda la web */
+    /* Usamos la variable de fondo dinámica en lugar de bg-gray-50 */
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    @apply transition-colors duration-500;
+  }
+  
+  /* Títulos con peso visual fuerte y color dinámico */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    color: var(--color-texto-titulos);
+  }
+}
+
+/* 5. Animaciones Personalizadas (Para los modales y tarjetas) */
+@layer utilities {
+  /* Animación de entrada hacia arriba (Fade In Up) */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Animación suave para el hover de las tarjetas */
+  .hover-card {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+}
